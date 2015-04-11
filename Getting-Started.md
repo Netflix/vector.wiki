@@ -1,3 +1,5 @@
+[[img/screenshot.png]]
+
 In order to get started, you should first install [Performance Co-Pilot (PCP)](http://pcp.io/) on each host you plan to monitor. PCP will collect the metrics and make them available for Vector.  The pmcd and pmwebd services need to be running on each host, the latter of which needs to expose its tcp/44323 network port.
 
 Optional monitoring agents can also be installed in order to collect specific metrics that are not supported by PCP's system agent.

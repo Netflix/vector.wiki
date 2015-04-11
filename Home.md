@@ -1,7 +1,5 @@
 [[img/vector.png]]
 
-## Table of Contents
-
 * [What is Vector](#what-is-vector)
 
 # What is Vector?

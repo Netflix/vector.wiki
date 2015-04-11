@@ -1,5 +1,3 @@
-# Architecture
-
 ![High-Level Architecture](img/architecture.png)
 
 Vector itself is a web application that runs completely inside the user's browser. It was built with [AngularJS](https://angularjs.org/) and leverages [D3.js](http://d3js.org/) for charting. In the future, the Vector package will also include custom metric agents.

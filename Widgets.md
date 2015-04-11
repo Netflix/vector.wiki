@@ -1,4 +1,4 @@
-# Widgets
+## Table of Contents
 
 * [Creating Widgets](#creating-widgets)
 

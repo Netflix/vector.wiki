@@ -44,6 +44,7 @@ To run in locally, first clone the repo:
 
 ```
 $ git clone https://github.com/Netflix/vector.git
+$ git checkout stable
 ```
 
 Make sure you have Bower installed on your system. Bower is a package management system for client-side programming, optimized for the front-end development.

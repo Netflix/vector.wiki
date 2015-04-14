@@ -23,7 +23,19 @@ $ git clone git://git.pcp.io/pcp
 ```
 
 Check that prerequisites such as libmicrohttpd headers/libraries and
-pkgconfig are installed.  Then build and install:
+pkgconfig are installed.
+
+To automatically install build-time dependencies on a Debian-derived distro:
+```
+$ apt-get build-dep pcp
+```
+
+To automatically install build-time dependencies on a RedHat-derived distro:
+```
+$ yum-builddep -y pcp
+```
+
+Next, build and install:
 
 ```
 $ cd pcp

@@ -27,7 +27,7 @@ pkgconfig are installed.  Then build and install:
 
 ```
 $ cd pcp
-$ ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var
+$ ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --with-webapi
 $ make
 # make install
 ```

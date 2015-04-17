@@ -10,43 +10,7 @@ Once PCP is installed, you should be able to run Vector and connect to the targe
 
 Vector depends on Performance Co-Pilot (PCP) to collect metrics on each host you plan to monitor.
 
-Since Vector depends on version 3.10 or higher, the packages currently available on most Linux distro repositories would not suffice. Until newer versions are available in the repositories, you should be able to install PCP from binary packages made available by the PCP development team on:
-
-```
-ftp.pcp.io
-```
-
-Or build it from source. To do so, get the current version of the source code:
-
-```
-$ git clone git://git.pcp.io/pcp
-```
-
-Check that prerequisites such as libmicrohttpd headers/libraries and
-pkgconfig are installed.
-
-To automatically install build-time dependencies on a Debian-derived distro:
-```
-$ apt-get build-dep pcp
-```
-
-To automatically install build-time dependencies on a RedHat-derived distro:
-```
-$ yum-builddep -y pcp
-```
-
-Next, build and install:
-
-```
-$ cd pcp
-$ ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --with-webapi
-$ make
-# make install
-```
-
-More information on how to install Performance Co-Pilot can be found at:
-
-[http://pcp.io/docs/installation.html#src](http://pcp.io/docs/installation.html#src)
+See [Installing Performance Co-Pilot](Installing-Performance-Co-Pilot.md) for install instructions.
 
 ## Vector
 

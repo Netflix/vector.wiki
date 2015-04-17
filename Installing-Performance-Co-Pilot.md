@@ -64,9 +64,9 @@ Next, build and install:
 $ cd pcp
 $ ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --with-webapi
 $ make
-$ make install
 $ groupadd -r pcp
 $ useradd -c "Performance Co-Pilot" -g pcp -d /var/lib/pcp -M -r -s /usr/sbin/nologin pcp
+$ make install
 ```
 
 More information on how to install Performance Co-Pilot can be found at:

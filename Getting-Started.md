@@ -10,7 +10,7 @@ Once PCP is installed, you should be able to run Vector and connect to the targe
 
 Vector depends on Performance Co-Pilot (PCP) to collect metrics on each host you plan to monitor.
 
-See [Installing Performance Co-Pilot](Installing-Performance-Co-Pilot.md) for install instructions.
+See [Installing Performance Co-Pilot](Installing-Performance-Co-Pilot) for install instructions.
 
 ## Vector
 

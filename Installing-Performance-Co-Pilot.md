@@ -4,7 +4,7 @@ Since Vector depends on version 3.10 or higher, the packages currently available
 
 ### Deb format (Debian, Ubuntu)
 
-Currently, we are hosting only Ubuntu Precise and Trusty packages, and only for amd64 architecture. We expect to soon include Debian and newer Ubuntu packages, as well as i386.
+Currently, we are hosting Ubuntu Precise and Trusty packages, only for amd64 architecture, but we expect to include i386 and newer versions soon. We are also hosting Debian Wheezy packages, for both amd64 and i386 architectures.
 
 To install using the NetflixOSS repo, first you need to import the key:
 
@@ -14,11 +14,19 @@ $ curl 'https://bintray.com/user/downloadSubjectPublicKey?username=netflixoss' |
 
 And include the correct repo URLs:
 
+**Ubuntu (Precise and Trusty):**
+
 ```
 $ echo "deb https://dl.bintray.com/netflixoss/ubuntu {distribution} main" | sudo tee -a /etc/apt/sources.list
 ```
 
 Where {distribution} should be replaced with the correct distro version you are using, trusty (for Ubuntu Trusty) or precise (for Ubuntu Precise) for example.
+
+**Debian (Wheezy):**
+
+```
+$ echo "deb https://dl.bintray.com/netflixoss/debian wheezy main" | sudo tee -a /etc/apt/sources.list
+```
 
 Once that is done, you should be able to update your package list:
 

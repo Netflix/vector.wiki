@@ -16,7 +16,6 @@ And include the correct repo URLs:
 
 ```
 $ echo "deb https://dl.bintray.com/netflixoss/ubuntu {distribution} main" | sudo tee -a /etc/apt/sources.list
-$ echo "deb-src https://dl.bintray.com/netflixoss/ubuntu {distribution} main" | sudo tee -a /etc/apt/sources.list
 ```
 
 Where {distribution} should be replaced with the correct distro version you are using, trusty (for Ubuntu Trusty) or precise (for Ubuntu Precise) for example.

@@ -14,7 +14,9 @@ See [Installing Performance Co-Pilot](Installing-Performance-Co-Pilot) for insta
 
 ## Vector
 
-Vector is a static web application that runs inside the client's browser. It can run locally or deployed to any HTTP server available, like Apache or Nginx.
+Vector is a **static web application** that runs inside the client's browser. It can run locally or deployed to any HTTP server available, like Apache or Nginx.
+
+### Running Locally
 
 To run in locally, first clone the repo:
 
@@ -34,6 +36,8 @@ $ cd vector
 $ bower install
 ```
 
+#### With Gulp
+
 You can run Vector with Gulp. Gulp is an automated task runner and includes a development web server with live reload. In order to start Gulp’s web server, first make sure you have Gulp installed on your system:
 
 [https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md)
@@ -44,6 +48,8 @@ Then, install the dependencies and execute the default Gulp task:
 $ npm install
 $ gulp
 ```
+
+#### With Python's SimpleHTTPServer
 
 You can also run Vector with Python's SimpleHTTPServer:
 
@@ -57,3 +63,20 @@ Then open Vector on your browser:
 [http://localhost:8080](http://localhost:8080)
 
 And enter the hostname from the server you plan on monitoring. That's it!
+
+### Deploying to a web server (Nginx, Apache)
+
+Since Vector is just a static application, you should be able to easily deploy it to any web server. The Vector distribution tarball, containing all dependencies, can be found on Bintray:
+
+[[https://bintray.com/netflixoss/Vector/vector/view]]
+
+With that, the only thing you need is to download and uncompress the gzip tarball into your web server directory. For example, using Ubuntu and Apache 2.
+
+```
+$ sudo apt-get install apache2
+$ cd /var/www/html
+$ sudo wget https://bintray.com/artifact/download/netflixoss/Vector/vector.tar.gz
+$ sudo tar xvzf vector.tar.gz
+```
+
+That's it! Just open your browser and point to your server. Apache should run by default on port 80.

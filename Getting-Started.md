@@ -73,14 +73,14 @@ And enter the hostname from the server you plan on monitoring. That's it!
 
 Since Vector is just a static application, you should be able to easily deploy it to any web server. The Vector distribution tarball, containing all dependencies, can be found on Bintray:
 
-[[https://bintray.com/netflixoss/Vector/vector/view]]
+[[https://bintray.com/netflixoss/downloads/vector/view]]
 
 With that, the only thing you need is to download and uncompress the gzip tarball into your web server directory. For example, using Ubuntu and Apache 2.
 
 ```
 $ sudo apt-get install apache2
 $ cd /var/www/html
-$ sudo wget https://bintray.com/artifact/download/netflixoss/Vector/vector.tar.gz
+$ sudo wget https://bintray.com/artifact/download/netflixoss/downloads/vector.tar.gz
 $ sudo tar xvzf vector.tar.gz
 ```
 

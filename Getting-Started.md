@@ -22,17 +22,20 @@ To run in locally, first clone the repo:
 
 ```
 $ git clone https://github.com/Netflix/vector.git
-$ git checkout stable
+$ cd vector
+$ git checkout stable // optional. if you prefer the latest stable code.
 ```
 
-Make sure you have Bower installed on your system. Bower is a package management system for client-side programming, optimized for the front-end development.
+Make sure you have Node.js, npm and Bower installed on your system. Bower is a package management system for client-side programming, optimized for the front-end development.
 
-[http://bower.io/#getting-started](http://bower.io/#getting-started)
+[https://nodejs.org/download/](https://nodejs.org/download/)
+
+[http://bower.io/#install-bower](http://bower.io/#install-bower)
 
 And install all dependencies:
 
 ```
-$ cd vector
+$ npm install
 $ bower install
 ```
 
@@ -42,19 +45,21 @@ You can run Vector with Gulp. Gulp is an automated task runner and includes a de
 
 [https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md)
 
-Then, install the dependencies and execute the default Gulp task:
+Then, execute the serve task:
 
 ```
-$ npm install
-$ gulp
+$ gulp serve
 ```
+
+This should start the development server on port 3000.
 
 #### With Python's SimpleHTTPServer
 
 You can also run Vector with Python's SimpleHTTPServer:
 
 ```
-$ cd vector/app
+$ gulp build
+$ cd dist
 $ python -m SimpleHTTPServer 8080
 ```
 

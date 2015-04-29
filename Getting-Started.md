@@ -32,20 +32,30 @@ Make sure you have Node.js, npm and Bower installed on your system. Bower is a p
 
 [http://bower.io/#install-bower](http://bower.io/#install-bower)
 
-And install all dependencies:
+Gulp is an automated task runner and includes facilities to assemble a self-contained static webapp directory.
+
+[https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md)
+
+Install all dependencies, then assemble the static webapp under the `dist/` directory:
 
 ```
 $ npm install
 $ bower install
+$ gulp build
 ```
 
-#### With Gulp
+#### Running With PMWEBD
 
-You can run Vector with Gulp. Gulp is an automated task runner and includes a development web server with live reload. In order to start Gulp’s web server, first make sure you have Gulp installed on your system:
+The PCP pmwebd process can serve both static webapp files, plus the `PMWEBAPI` used to feed it live data.  Choose an unused TCP port number on your system, such as 8080, then:
 
-[https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md)
+```
+/usr/libexec/pcp/bin/pmwebd -R dist -p 8080
+```
+and direct your web browser to [http://localhost:8080/index.html#/?host=localhost:8080](http://localhost:8080#/?host=localhost:8080)
 
-Then, execute the serve task:
+#### Running With Gulp
+
+You can run Vector with Gulp's development web server with live reload. In order to start Gulp’s web server.  Execute the serve task:
 
 ```
 $ gulp serve
@@ -58,7 +68,7 @@ This should start the development server on port 3000.
 You can also run Vector with Python's SimpleHTTPServer:
 
 ```
-$ gulp build
+
 $ cd dist
 $ python -m SimpleHTTPServer 8080
 ```

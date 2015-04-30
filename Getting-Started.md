@@ -44,15 +44,6 @@ $ bower install
 $ gulp build
 ```
 
-#### Running With PMWEBD
-
-The PCP pmwebd process can serve both static webapp files, plus the `PMWEBAPI` used to feed it live data.  Choose an unused TCP port number on your system, such as 8080, then:
-
-```
-/usr/libexec/pcp/bin/pmwebd -R dist -p 8080
-```
-and direct your web browser to [http://localhost:8080/index.html#/?host=localhost:8080](http://localhost:8080#/?host=localhost:8080)
-
 #### Running With Gulp
 
 You can run Vector with Gulp's development web server with live reload. In order to start Gulp’s web server.  Execute the serve task:
@@ -76,6 +67,16 @@ $ python -m SimpleHTTPServer 8080
 Then open Vector on your browser:
 
 [http://localhost:8080](http://localhost:8080)
+
+#### Running With PMWEBD
+
+The PCP pmwebd process can serve both static webapp files, plus the `PMWEBAPI` used to feed it live data.  Choose an unused TCP port number on your system, such as 8080, then:
+
+```
+/usr/libexec/pcp/bin/pmwebd -R dist -p 8080
+```
+
+And direct your web browser to [http://localhost:8080/index.html#/?host=localhost:8080](http://localhost:8080#/?host=localhost:8080)
 
 And enter the hostname from the server you plan on monitoring. That's it!
 

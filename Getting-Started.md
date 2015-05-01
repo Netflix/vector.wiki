@@ -1,16 +1,24 @@
 [[img/screenshot.png]]
 
-In order to get started, you should first install [Performance Co-Pilot (PCP)](http://pcp.io/) on each host you plan to monitor. PCP will collect the metrics and make them available for Vector.  The pmcd and pmwebd services need to be running on each host, the latter of which needs to expose its tcp/44323 network port.
+In order to get started, you should first install [Performance Co-Pilot (PCP)](http://pcp.io/) on each host you plan to monitor. PCP will collect the metrics and make them available for Vector.  The pmcd and pmwebd services need to be running on each host, the latter of which needs to expose its tcp/44323 and/or tcp/44321 network ports.
 
 Optional monitoring agents can also be installed in order to collect specific metrics that are not supported by PCP's system agent.
 
+Vector depends on Performance Co-Pilot (PCP) to collect metrics on each host you plan to monitor.
+See [Installing Performance Co-Pilot](Installing-Performance-Co-Pilot) for install instructions.
 Once PCP is installed, you should be able to run Vector and connect to the target host.
 
-## Performance Co-Pilot (PCP)
+## PCP deployment models
 
-Vector depends on Performance Co-Pilot (PCP) to collect metrics on each host you plan to monitor.
+You have a choice about whether to run the PCP `pmwebd` and `pmcd` services on each node, 
+or a central `pmwebd` that connects to per-node `pmcd` instances.  The Vector `Hostname` and drop-down `hostspec` fields specify the various combinations:
 
-See [Installing Performance Co-Pilot](Installing-Performance-Co-Pilot) for install instructions.
+1. Per-node pmwebd and pmcd
+
+    This increases the minimum installation footprint.  Set `Hostname` to the the `pmwebd` host:port (default 44323), and leave the `Hostspec` at the default `localhost`.
+2. Central pmwebd, per-node pmcd
+
+    This may add latency due to the intermediate hop.  Set `Hostname` field to point to the `pmwebd` host:port (default 44323), and the `Hostspec` to the target host name, or more general `pcp://` URL that may contain authentication, container, or proxying directives.  (Host names/addresses are interpreted from the point of view of the `pmwebd` server.)  See the [PCPintro man page](http://www.pcp.io/man/man1/pcpintro.1.html) **PMCD HOST SPECIFICATION** section for details.
 
 ## Vector
 

@@ -95,6 +95,7 @@ You can deploy vector assets to Amazon S3 bucket. This way you don't need to pro
 * gunzip and untar vector.tar.gz
 * Upload to S3 bucket using s3cmd: $s3cmd put --recursive * s3://S3-BUCKET/
 * Open browser and type the S3 "Endpoint" address. 
+* If the pcp (pmwebd) service is not running on a default port, you can specify the port number with the hostname or IP address in vector: myserver.net:port
 
 ### Deploying to a web server (Nginx, Apache)
 

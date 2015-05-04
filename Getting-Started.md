@@ -93,7 +93,7 @@ You can deploy vector assets to Amazon S3 bucket. This way you don't need to pro
 * Select S3 bucket where you want to host vector assets in amazon console. Click S3 bucket "Properties" and select "Static Website Hosting". Click radio button "Enable website hosting" Note S3 "Endpoint", This is the address you type into the browser.
 * Download vector assets: $ wget https://bintray.com/artifact/download/netflixoss/downloads/1.0.1/vector.tar.gz
 * gunzip and untar vector.tar.gz
-* Upload to S3 bucket using s3cmd: $s3cmd put --recursive * s3://<S3-BUCKET>/
+* Upload to S3 bucket using s3cmd: $s3cmd put --recursive * s3://S3-BUCKET/
 * Open browser and type the S3 "Endpoint" address. 
 
 ### Deploying to a web server (Nginx, Apache)

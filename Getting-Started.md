@@ -96,6 +96,7 @@ You can deploy vector assets to Amazon S3 bucket. This way you don't need to pro
 * Upload to S3 bucket using s3cmd: $s3cmd put --recursive * s3://S3-BUCKET/
 * Open browser and type the S3 "Endpoint" address. 
 * If the pcp (pmwebd) service is not running on a default port, you can specify the port number with the hostname or IP address in vector: myserver.net:port
+
 _NOTE: S3 stores vector css files as binary octet-stream MIME-type instead of css. You need to change vector css files to MIME-type to text/css in order for browser to draw vector page correctly. To perform this task, go to aws console and select files in vector styles folder: main-b5*.css and vendor-44*.css. Change "Metadata" "Key: Content-Type" to "Value: text/css". Click save._
 
 ### Deploying to a web server (Nginx, Apache)

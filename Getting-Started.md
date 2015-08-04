@@ -1,6 +1,6 @@
 [[img/screenshot.png]]
 
-In order to get started, you should first install [Performance Co-Pilot (PCP)](http://pcp.io/) version 3.10+ on each host you plan to monitor. PCP will collect the metrics and make them available for Vector.  The pmcd and pmwebd services need to be running on each host, the latter of which needs to expose its tcp/44323 and/or tcp/44321 network ports.
+In order to get started, you should first install [Performance Co-Pilot (PCP)](http://pcp.io/) version 3.10+ on each host you plan to monitor. PCP will collect the metrics and make them available for Vector.  The pmcd (port tcp/44321) and/or pmwebd (port tcp/44323) services need to be running on each host, with network ports exposed.
 
 Optional monitoring agents can also be installed in order to collect specific metrics that are not supported by PCP's system agent.
 
@@ -11,11 +11,12 @@ Once PCP is installed, you should be able to run Vector and connect to the targe
 ## PCP deployment models
 
 You have a choice about whether to run the PCP `pmwebd` and `pmcd` services on each node, 
-or a central `pmwebd` that connects to per-node `pmcd` instances.  The Vector `Hostname` and drop-down `hostspec` fields specify the various combinations:
+or a central `pmwebd` "proxy" that connects to nodes running only `pmcd`.  The Vector `Hostname` and drop-down `hostspec` fields specify the various combinations:
 
 1. Per-node pmwebd and pmcd
 
     This increases the minimum installation footprint.  Set `Hostname` to the the `pmwebd` host:port (default 44323), and leave the `Hostspec` at the default `localhost`.
+
 2. Central pmwebd, per-node pmcd
 
     This may add latency due to the intermediate hop.  Set `Hostname` field to point to the `pmwebd` host:port (default 44323), and the `Hostspec` to the target host name, or more general `pcp://` URL that may contain authentication, container, or proxying directives.  (Host names/addresses are interpreted from the point of view of the `pmwebd` server.)  See the [PCPintro man page](http://www.pcp.io/man/man1/pcpintro.1.html) **PMCD HOST SPECIFICATION** section for details.

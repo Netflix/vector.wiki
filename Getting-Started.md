@@ -111,7 +111,7 @@ With that, the only thing you need is to download and uncompress the gzip tarbal
 ```
 $ sudo apt-get install apache2
 $ cd /var/www/html
-$ sudo wget https://bintray.com/artifact/download/netflixoss/downloads/vector.tar.gz
+$ sudo wget https://bintray.com/artifact/download/netflixoss/downloads/1.0.2/vector.tar.gz
 $ sudo tar xvzf vector.tar.gz
 ```
 

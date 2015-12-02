@@ -4,7 +4,7 @@
 
 ### Simple Widgets
 
-Here is a simple example of how to create a new widget based on an existing data motel. Just append this to the definitions variable on widgets.js.
+Here is a simple example of how to create a new widget based on an existing data motel. Just append this to the definitions variable on app.widgets.js.
 
 ```javascript
 {

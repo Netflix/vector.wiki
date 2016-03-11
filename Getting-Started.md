@@ -10,7 +10,7 @@ Once PCP is installed, you should be able to run Vector and connect to the targe
 
 ## PCP deployment models
 
-You have a choice about whether to run the PCP `pmwebd` and `pmcd` services on each node, 
+You have a choice about whether to run the PCP `pmwebd` and `pmcd` services on each node,
 or a central `pmwebd` "proxy" that connects to nodes running only `pmcd`.  The Vector `Hostname` and drop-down `hostspec` fields specify the various combinations:
 
 1. Per-node pmwebd and pmcd
@@ -92,10 +92,10 @@ And enter the hostname from the server you plan on monitoring. That's it!
 ### Deploying to a Amazon S3
 You can deploy vector assets to Amazon S3 bucket. This way you don't need to provision Amazon instance for hosting vector assets. Follow instructions listed below:
 * Select S3 bucket where you want to host vector assets in amazon console. Click S3 bucket "Properties" and select "Static Website Hosting". Click radio button "Enable website hosting" Note S3 "Endpoint", This is the address you type into the browser.
-* Download vector assets: $ wget https://bintray.com/artifact/download/netflixoss/downloads/1.0.1/vector.tar.gz
+* Download vector assets: $ wget https://bintray.com/artifact/download/netflixoss/downloads/1.0.3/vector.tar.gz
 * gunzip and untar vector.tar.gz
 * Upload to S3 bucket using s3cmd: $s3cmd put --recursive * s3://S3-BUCKET/
-* Open browser and type the S3 "Endpoint" address. 
+* Open browser and type the S3 "Endpoint" address.
 * If the pcp (pmwebd) service is not running on a default port, you can specify the port number with the hostname or IP address in vector: myserver.net:port
 
 _NOTE: S3 stores vector css files as binary octet-stream MIME-type instead of css. You need to change vector css files to MIME-type to text/css in order for browser to draw vector page correctly. To perform this task, go to aws console and select files in vector styles folder: main-b5*.css and vendor-44*.css. Change "Metadata" "Key: Content-Type" to "Value: text/css". Click save._
@@ -111,7 +111,7 @@ With that, the only thing you need is to download and uncompress the gzip tarbal
 ```
 $ sudo apt-get install apache2
 $ cd /var/www/html
-$ sudo wget https://bintray.com/artifact/download/netflixoss/downloads/1.0.2/vector.tar.gz
+$ sudo wget https://bintray.com/artifact/download/netflixoss/downloads/1.0.3/vector.tar.gz
 $ sudo tar xvzf vector.tar.gz
 ```
 

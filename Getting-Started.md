@@ -63,7 +63,7 @@ $ gulp serve
 
 This should start the development server on port 3000.
 
-#### With Python's SimpleHTTPServer
+#### Running with Python's SimpleHTTPServer
 
 You can also run Vector with Python's SimpleHTTPServer:
 
@@ -77,7 +77,7 @@ Then open Vector on your browser:
 
 [http://localhost:8080](http://localhost:8080)
 
-#### Running With PMWEBD
+#### Running on PMWEBD
 
 The PCP pmwebd process can serve both static webapp files, plus the `PMWEBAPI` used to feed it live data.  Choose an unused TCP port number on your system, such as 8080, then:
 
@@ -89,8 +89,25 @@ And direct your web browser to [http://localhost:8080/index.html#/?host=localhos
 
 And enter the hostname from the server you plan on monitoring. That's it!
 
+### Deploying with Docker
+
+You can either build your own Docker image from the official binaries:
+
+```
+docker build -t vector .
+docker run -it -p 80:80 vector
+```
+
+Or use the official image:
+
+```
+docker run -it -p 80:80 netflixoss/vector
+```
+
 ### Deploying to a Amazon S3
-You can deploy vector assets to Amazon S3 bucket. This way you don't need to provision Amazon instance for hosting vector assets. Follow instructions listed below:
+
+You can deploy Vector assets to Amazon S3 bucket. This way you don't need to provision Amazon instance for hosting vector assets. Follow instructions listed below:
+
 * Select S3 bucket where you want to host vector assets in amazon console. Click S3 bucket "Properties" and select "Static Website Hosting". Click radio button "Enable website hosting" Note S3 "Endpoint", This is the address you type into the browser.
 * Download vector assets: $ wget https://bintray.com/artifact/download/netflixoss/downloads/1.0.3/vector.tar.gz
 * gunzip and untar vector.tar.gz

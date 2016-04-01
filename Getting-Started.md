@@ -101,7 +101,8 @@ docker run -it -p 80:80 vector
 Or use the official image:
 
 ```
-docker run -it -p 80:80 netflixoss/vector
+docker run -d -p 80:80 mspier/vector
+docker logs --follow <container_name>
 ```
 
 ### Deploying to a Amazon S3

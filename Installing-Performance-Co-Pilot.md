@@ -1,31 +1,27 @@
-Since Vector depends on version 3.10 or higher, the packages currently available on most Linux distro repositories would not suffice. Until newer versions are available in the repositories, you should be able to install PCP from binary packages made available by the NetflixOSS project on Bintray or build it from source.
+Since Vector depends on version 3.10 or higher, the packages currently available on most Linux distro repositories would not suffice. Until newer versions are available in the repositories, you should be able to install PCP from binary packages made available by the PCP project on Bintray or build it from source.
 
 ## Linux binary packages
 
 ### Deb format (Debian, Ubuntu)
 
-Currently, we are hosting Ubuntu Precise and Trusty packages, only for amd64 architecture, but we expect to include i386 and newer versions soon. We are also hosting Debian Wheezy packages, for both amd64 and i386 architectures.
-
-To install using the NetflixOSS repo, first you need to import the key:
+To install using the PCP repo, first you need to import the key:
 
 ```
-$ curl 'https://bintray.com/user/downloadSubjectPublicKey?username=netflixoss' | sudo apt-key add -
+$ curl 'https://bintray.com/user/downloadSubjectPublicKey?username=pcp' | sudo apt-key add -
 ```
 
 And include the correct repo URLs:
 
-**Ubuntu (Precise and Trusty):**
+**Ubuntu (Trusty):**
 
 ```
-$ echo "deb https://dl.bintray.com/netflixoss/ubuntu {distribution} main" | sudo tee -a /etc/apt/sources.list
+$ echo "deb https://dl.bintray.com/pcp/trusty trusty main" | sudo tee -a /etc/apt/sources.list
 ```
 
-Where {distribution} should be replaced with the correct distro version you are using, trusty (for Ubuntu Trusty) or precise (for Ubuntu Precise) for example.
-
-**Debian (Wheezy):**
+**Debian (Jessie):**
 
 ```
-$ echo "deb https://dl.bintray.com/netflixoss/debian wheezy main" | sudo tee -a /etc/apt/sources.list
+$ echo "deb https://dl.bintray.com/netflixoss/jessie jessie main" | sudo tee -a /etc/apt/sources.list
 ```
 
 Once that is done, you should be able to update your package list:

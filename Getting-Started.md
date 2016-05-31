@@ -91,18 +91,32 @@ And enter the hostname from the server you plan on monitoring. That's it!
 
 ### Deploying with Docker
 
-You can either build your own Docker image from the official binaries:
+With [Caddy](https://github.com/mholt/caddy) (recommended):
 
 ```
-docker build -t vector .
-docker run -it -p 80:80 vector
+docker run \
+  -d \
+  --name vector \
+  -p 80:80 \
+  netflixoss/vector:latest
 ```
 
-Or use the official image:
+With nginx (vector Docker image is only used as a volume):
 
 ```
-docker run -d -p 80:80 mspier/vector
-docker logs --follow <container_name>
+# start vector-storage
+docker run  \
+  -d \
+  --name vector-storage \
+  netflixoss/vector:latest true
+
+# start vector-nginx
+docker run \
+  -d \
+  --name vector-nginx \
+  --volumes-from vector-storage \
+  -p 80:80 \
+  nginx:latest
 ```
 
 ### Deploying to a Amazon S3
